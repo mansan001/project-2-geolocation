@@ -98,7 +98,7 @@ function endLocation(){
 
   startTrackingBtn.innerText = "Closing...";
   status_indicator.innerText = "Initializing";
-  status_indicator.style.color = "re";
+  status_indicator.style.color = "red";
   x.innerHTML = "Turning off tracker...";
 
   // Show loader, hide result
@@ -111,5 +111,3 @@ function endLocation(){
       stopTracking();
   }, 1500);
 }
-
-//POLISH THINGS
