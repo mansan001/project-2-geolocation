@@ -7,6 +7,8 @@ const stopTrackingBtn = document.getElementById("stop_tracking");
 startTrackingBtn.innerText = "Start Tracking";
 
 stopTrackingBtn.disabled = true;
+startTrackingBtn.disabled = false;
+
 let watchId;
 
 function getLocation() {
@@ -20,6 +22,8 @@ function getLocation() {
 function success(position) {
 
   startTrackingBtn.innerText = "Tracking Success";
+
+  startTrackingBtn.disabled = false;
 
   status_indicator.innerText = "Active";
   status_indicator.style.color = "green";
@@ -60,13 +64,24 @@ function stopTracking() {
 }
 
 function error() {
+  startTrackingBtn.innerText = "Start Tracking";
+  startTrackingBtn.disabled = false;
+  status_indicator.innerText = "Error";
+  status_indicator.style.color = "red";
+  stopTrackingBtn.disabled = true;
+
   alert("Sorry, no position available.");
 }
 
-function startLoading() {
+function startLocation() {
 
   const loader = document.getElementById('dotsLoader');
-  
+
+  startTrackingBtn.innerText = "Starting...";
+  status_indicator.innerText = "Initializing";
+  status_indicator.style.color = "blue";
+  x.innerHTML = "Preparing to track location...";
+
   // Show loader, hide result
   loader.style.display = 'block';
   
@@ -75,8 +90,26 @@ function startLoading() {
       // Hide loader, show result
       loader.style.display = 'none';
       getLocation();
-  }, 2500);
+  }, 1500);
 }
 
-//ADD A SHORTER SETTIMEOUT FOR STOP TRACKING
+function endLocation(){
+  const loader = document.getElementById('dotsLoader');
+
+  startTrackingBtn.innerText = "Closing...";
+  status_indicator.innerText = "Initializing";
+  status_indicator.style.color = "re";
+  x.innerHTML = "Turning off tracker...";
+
+  // Show loader, hide result
+  loader.style.display = 'block';
+  
+  // Simulate loading for 2.5 seconds
+  setTimeout(() => {
+      // Hide loader, show result
+      loader.style.display = 'none';
+      stopTracking();
+  }, 1500);
+}
+
 //POLISH THINGS
